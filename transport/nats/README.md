@@ -1,8 +1,8 @@
 # nats
 
 Package `nats` binds typed `endpoint.Endpoint[Req, Resp]` handlers and clients
-to NATS (`nats-io/nats.go`) request-reply and one-way messaging with `nats.Header`
-deadline and W3C trace propagation support.
+to NATS (`nats-io/nats.go`) request-reply and one-way messaging with
+`nats.Header` deadline and W3C trace propagation support.
 
 ## Usage
 

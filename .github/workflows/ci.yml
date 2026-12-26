@@ -1,0 +1,61 @@
+name: CI
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+
+jobs:
+  verify:
+    name: Verify workspace
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Go 1.27
+        uses: actions/setup-go@v5
+        with:
+          go-version: "1.27.x"
+
+      - name: Verify zero-dependency root module and formatting
+        shell: bash
+        run: |
+          set -euo pipefail
+          if grep -q '^require' go.mod; then
+            echo "root go.mod must not declare external dependencies" >&2
+            exit 1
+          fi
+          unformatted="$(gofmt -s -l .)"
+          if [[ -n "${unformatted}" ]]; then
+            echo "unformatted Go files:" >&2
+            echo "${unformatted}" >&2
+            exit 1
+          fi
+
+      - name: Run go fix, go vet, and race tests across all modules
+        shell: bash
+        run: |
+          set -euo pipefail
+          readonly modules=(
+            "."
+            "./discovery/consul"
+            "./discovery/etcdv3"
+            "./observability/otel"
+            "./observability/prometheus"
+            "./resilience/circuitbreaker"
+            "./security/casbin"
+            "./security/jwt"
+            "./transport/amqp"
+            "./transport/grpc"
+            "./transport/nats"
+          )
+          for mod in "${modules[@]}"; do
+            (
+              cd "${mod}"
+              go fix -diff ./...
+              go vet ./...
+              go test -race -covermode=atomic ./...
+            )
+          done
