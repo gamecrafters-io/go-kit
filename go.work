@@ -4,5 +4,7 @@ use (
 	.
 	./observability/otel
 	./observability/prometheus
+	./transport/amqp
 	./transport/grpc
+	./transport/nats
 )
