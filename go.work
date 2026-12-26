@@ -2,8 +2,13 @@ go 1.27
 
 use (
 	.
+	./discovery/consul
+	./discovery/etcdv3
 	./observability/otel
 	./observability/prometheus
+	./resilience/circuitbreaker
+	./security/casbin
+	./security/jwt
 	./transport/amqp
 	./transport/grpc
 	./transport/nats
