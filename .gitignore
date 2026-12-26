@@ -1,0 +1,13 @@
+# Binaries and test artifacts
+*.exe
+*.exe~
+*.dll
+*.so
+*.dylib
+*.test
+*.out
+*.coverprofile
+coverage.txt
+
+# Local workspace overrides
+go.work.sum
