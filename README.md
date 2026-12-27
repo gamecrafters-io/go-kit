@@ -239,8 +239,7 @@ clientEP := retry.Balance(balancer, retry.Policy{
   Constant-time HTTP Basic auth, algorithm-allowlisted JWT v5 signing and
   verification, and pre-loaded `SyncedEnforcer` RBAC/ABAC authorization.
 
-Read the [package documentation][docs-url] for complete API details and
-runnable examples.
+Read the [package documentation][docs-url] for complete API details.
 
 [Back to top](#readme-top)
 
